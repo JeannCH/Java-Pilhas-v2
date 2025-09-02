@@ -1,0 +1,58 @@
+ATIVIDADE JAVA
+
+
+import java.util.Stack;
+
+public class Pilha {
+    private Stack<Integer> pilha;
+
+    public Pilha() {
+        this.pilha = new Stack<>();
+    }
+    public Integer mostrarTopo() {
+        if (!pilha.isEmpty()) {
+            return pilha.peek();
+        } else {
+            System.out.println("A pilha está vazia.");
+            return null;
+        }
+    }
+    public Integer mostrarBase() {
+        if (!pilha.isEmpty()) {
+            return pilha.firstElement();
+        } else {
+            System.out.println("A pilha está vazia.");
+            return null;
+        }
+    }
+    public int contarElementos() {
+        return pilha.size();
+    }
+    public void empilhar(int elemento) {
+        pilha.push(elemento);
+        System.out.println("Elemento " + elemento + " empilhado.");
+    }
+    public void desempilhar() {
+        if (!pilha.isEmpty()) {
+            int elemento = pilha.pop();
+            System.out.println("Elemento " + elemento + " desempilhado.");
+        } else {
+            System.out.println("A pilha está vazia. Não há elementos para desempilhar.");
+        }
+    }
+
+    public static void main(String[] args) {
+        Pilha pilha = new Pilha();
+
+        pilha.empilhar(10);
+        pilha.empilhar(20);
+        pilha.empilhar(30);
+
+        System.out.println("Elemento no topo da pilha: " + pilha.mostrarTopo());
+        System.out.println("Elemento na base da pilha: " + pilha.mostrarBase());
+        System.out.println("Quantidade de elementos na pilha: " + pilha.contarElementos());
+
+        pilha.desempilhar();
+        System.out.println("Quantidade de elementos na pilha após desempilhar: " + pilha.contarElementos());
+    }
+}
